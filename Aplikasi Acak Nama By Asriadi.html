@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Acak Nama</title>
+  <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171526;
+      --night: #12102080;
+      --bg: #171331;
+      --bg-2: #1f1a42;
+      --card: #211c48;
+      --card-2: #2a2358;
+      --line: #3a3170;
+      --ivory: #F7F4EC;
+      --gold: #F2B705;
+      --gold-2: #FFD54A;
+      --teal: #2FCFC0;
+      --coral: #FF6B5E;
+      --muted: #B4ACD8;
+      --danger: #FF5D6C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, #2a2358 0%, transparent 45%),
+        radial-gradient(circle at 100% 20%, #24346b 0%, transparent 40%),
+        var(--bg);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding: 32px 16px 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Baloo 2', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .top .eyebrow {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: .14em;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .top h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ivory);
+    }
+
+    .top h1 span {
+      color: var(--gold-2);
+    }
+
+    .top p {
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: 480px;
+      font-size: 14.5px;
+    }
+
+    .kelas-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 200px;
+    }
+
+    .kelas-box label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .kelas-box input {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      width: 100%;
+      outline: none;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    nav.tabs button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    nav.tabs button.active {
+      background: var(--gold);
+      color: #241D00;
+    }
+
+    nav.tabs button:not(.active):hover {
+      background: var(--card-2);
+      color: var(--ivory);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: var(--ivory);
+    }
+
+    .panel .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea::placeholder {
+      color: #6d6598;
+    }
+
+    .row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .field input[type=text],
+    .field input[type=number] {
+      width: 100%;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #241D00;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-2);
+    }
+
+    .btn-primary:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #062B27;
+    }
+
+    .btn-teal:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--ivory);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #5a2531;
+    }
+
+    .btn-danger:hover {
+      background: #3a1a22;
+    }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .stat-strip {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat b {
+      color: var(--gold-2);
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 16px;
+      margin-right: 4px;
+    }
+
+    /* ===== UNDI / SPIN ===== */
+    #stage-setup .row {
+      margin-top: 4px;
+    }
+
+    #stage-spin {
+      display: none;
+    }
+
+    .spin-layout {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .kegiatan-banner {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .kegiatan-banner .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .kegiatan-banner .val {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--gold-2);
+    }
+
+    .wheel-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #wheelHolder {
+      position: relative;
+      width: min(76vw, 440px);
+      height: min(76vw, 440px);
+      border-radius: 50%;
+      border: 7px solid var(--gold);
+      box-shadow: 0 0 0 3px var(--bg), 0 20px 50px rgba(0, 0, 0, .5);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 20px rgba(242, 183, 5, .6);
+    }
+
+    #pointerWrap {
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      z-index: 5;
+    }
+
+    #pointerAnim {
+      width: 0;
+      height: 0;
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent;
+      border-right: 34px solid var(--ivory);
+      filter: drop-shadow(0 0 4px rgba(0, 0, 0, .4));
+    }
+
+    #pointerAnim.glow {
+      filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--teal)) drop-shadow(0 0 30px var(--teal));
+    }
+
+    @keyframes shakeP {
+      0% {
+        transform: translateX(0)
+      }
+
+      25% {
+        transform: translateX(-2px)
+      }
+
+      75% {
+        transform: translateX(2px)
+      }
+
+      100% {
+        transform: translateX(0)
+      }
+    }
+
+    #pointerAnim.shake {
+      animation: shakeP .1s infinite;
+    }
+
+    #countBadge {
+      position: absolute;
+      right: 34px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--ivory);
+      color: var(--ink);
+      font-weight: 800;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Baloo 2', sans-serif;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .spin-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .winner-col {
+      min-width: 260px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .winner-col h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--gold-2);
+    }
+
+    #winnerList {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .winner-item {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      animation: popIn .35s ease;
+    }
+
+    .winner-item .n {
+      color: var(--muted);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ===== TABLES ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      background: var(--bg-2);
+      color: var(--muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      letter-spacing: .06em;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:hover {
+      background: var(--bg-2);
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      font-style: italic;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid #5a2531;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .del-btn:hover {
+      background: #3a1a22;
+    }
+
+    .panel-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* ===== POPUP WINNER ===== */
+    #winnerPopup {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 25, .55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    #confettiContainer {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .popup-card {
+      background: var(--ivory);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 34px 46px;
+      text-align: center;
+      box-shadow: 0 0 0 4px var(--gold), 0 30px 80px rgba(0, 0, 0, .5);
+      animation: zoomIn .4s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(.7);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .popup-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #B8860B;
+      letter-spacing: .05em;
+    }
+
+    .popup-card .name {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: #1a7a4c;
+    }
+
+    .confetti {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 13px;
+      border-radius: 2px;
+      animation: confettiExplode var(--dur) ease-out forwards;
+    }
+
+    .confetti.circle {
+      border-radius: 50%;
+    }
+
+    .confetti.g1 {
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    }
+
+    .confetti.g2 {
+      background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+    }
+
+    .confetti.g3 {
+      background: linear-gradient(45deg, #f6d365, #fda085);
+    }
+
+    .confetti.g4 {
+      background: linear-gradient(45deg, #84fab0, #8fd3f4);
+    }
+
+    .confetti.g5 {
+      background: linear-gradient(45deg, #fccb90, #d57eeb);
+    }
+
+    @keyframes confettiExplode {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+
+      60% {
+        transform: translate(calc(var(--x)), calc(var(--y))) rotate(360deg);
+      }
+
+      100% {
+        transform: translate(calc(var(--x) + var(--drift)), calc(var(--y) + 160px)) rotate(680deg) scale(.8);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffe066 40%, rgba(255, 255, 255, 0) 70%);
+      box-shadow: 0 0 10px #fff, 0 0 20px #ffd700;
+      animation: sparkleFly 1.2s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card);
+      border: 1px solid var(--gold);
+      color: var(--ivory);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: #635a94;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media(max-width:640px) {
+      .panel {
+        padding: 18px;
+      }
+
+      .popup-card {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Applikasi <span>Acak Nama</span></h1>
+        <p>Dibuat Oleh: <span style="font-weight: bold; color: #9ae116;">Asriadi, S.Pd.I., Gr.</span> </p>
+        <br>
+        <p>Tempel daftar peserta, putar rodanya, dan hasil undian tersimpan otomatis di perangkat ini.</p>
+      </div>
+      <div class="kelas-box">
+        <label>Nama Kelompok / Kelas</label>
+        <input type="text" id="namaKelas" placeholder="cth. Kelas 5A">
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="peserta">👥 Peserta</button>
+      <button class="tab-btn" data-tab="undi">🎯 Undi</button>
+      <button class="tab-btn" data-tab="riwayat">📜 Riwayat</button>
+    </nav>
+
+    <!-- ================= TAB PESERTA ================= -->
+    <section class="panel tab-panel" id="tab-peserta">
+      <h2>Daftar Peserta</h2>
+      <p class="sub">Satu nama per baris. Menyimpan daftar baru akan menyesuaikan dengan peserta yang sudah pernah
+        terpilih di ronde berjalan.</p>
+      <textarea id="pesertaInput" placeholder="Contoh:
+Ahmad Fauzi
+Siti Nurhaliza
+Budi Santoso
+..."></textarea>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn btn-primary" id="simpanPesertaBtn">💾 Simpan Daftar Peserta</button>
+        <button class="btn btn-ghost" id="isiContohBtn">✨ Isi Contoh</button>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><b id="statTotal">0</b>Total peserta</div>
+        <div class="stat"><b id="statBelum">0</b>Belum terpilih ronde ini</div>
+        <div class="stat"><b id="statSudah">0</b>Sudah terpilih ronde ini</div>
+      </div>
+    </section>
+
+    <!-- ================= TAB UNDI ================= -->
+    <section class="panel tab-panel" id="tab-undi" style="display:none;">
+
+      <div id="stage-setup">
+        <h2>Siapkan Undian</h2>
+        <p class="sub">Isi keterangan kegiatan lalu siapkan roda putar dari peserta yang belum terpilih.</p>
+        <div class="row">
+          <div class="field" style="flex:2;">
+            <label>Keterangan / Nama Kegiatan</label>
+            <input type="text" id="keteranganInput" placeholder="cth. Presentasi Kelompok 1">
+          </div>
+          <div class="field">
+            <label>Durasi Putaran (detik)</label>
+            <input type="number" id="durasiInput" value="5" min="1">
+          </div>
+          <div class="field">
+            <label>Jumlah Terpilih</label>
+            <input type="number" id="jumlahInput" value="1" min="1">
+          </div>
+        </div>
+        <div class="row" style="margin-top:18px;">
+          <button class="btn btn-primary" id="siapkanBtn">🎯 Siapkan Roda</button>
+          <button class="btn btn-ghost" id="resetRondeBtn">🔄 Reset Ronde (semua bisa diundi lagi)</button>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><b id="statBelum2">0</b>Peserta siap diundi</div>
+        </div>
+      </div>
+
+      <div id="stage-spin">
+        <div class="kegiatan-banner">
+          <div class="label">Keterangan</div>
+          <div class="val" id="kegiatanDisplay"></div>
+        </div>
+        <div class="spin-layout">
+          <div class="wheel-col">
+            <div id="wheelHolder">
+              <canvas id="wheelCanvas" width="600" height="600"></canvas>
+              <div id="hub">🎯</div>
+              <div id="pointerWrap">
+                <div id="pointerAnim"></div>
+                <div id="countBadge">5</div>
+              </div>
+            </div>
+            <div class="spin-actions">
+              <button class="btn btn-teal" id="spinBtn">🎡 Putar</button>
+              <button class="btn btn-ghost" id="selesaiBtn" style="display:none;">✅ Selesai &amp; Kembali</button>
+            </div>
+          </div>
+          <div class="winner-col">
+            <h3>🏆 Terpilih</h3>
+            <div id="winnerList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB RIWAYAT ================= -->
+    <section class="panel tab-panel" id="tab-riwayat" style="display:none;">
+      <div class="panel-head-row">
+        <div>
+          <h2 style="margin:0;">Riwayat Undian</h2>
+          <p class="sub" style="margin:4px 0 0;">Tersimpan otomatis di localStorage perangkat ini.</p>
+        </div>
+        <button class="btn btn-danger" id="hapusSemuaRiwayatBtn">🗑️ Hapus Semua Riwayat</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Keterangan</th>
+              <th>Waktu</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="riwayatBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>Semua data tersimpan lokal di browser ini (localStorage) — tidak dikirim ke server manapun.</footer>
+  </div>
+
+  <!-- WINNER POPUP -->
+  <div id="winnerPopup">
+    <div id="confettiContainer"></div>
+    <div class="popup-card">
+      <h2>🎉 TERPILIH 🎉</h2>
+      <div class="name" id="popupName"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =================== STORAGE =================== */
+    const STORE_KEY = 'acakNama_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { }
+      return { namaKelas: '', participants: [], pickedIds: [], history: [] };
+    }
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+    let state = loadState();
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._h);
+      toast._h = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* =================== DOM REFS =================== */
+    const namaKelasInput = document.getElementById('namaKelas');
+    const pesertaInput = document.getElementById('pesertaInput');
+    const simpanPesertaBtn = document.getElementById('simpanPesertaBtn');
+    const isiContohBtn = document.getElementById('isiContohBtn');
+
+    const statTotal = document.getElementById('statTotal');
+    const statBelum = document.getElementById('statBelum');
+    const statSudah = document.getElementById('statSudah');
+    const statBelum2 = document.getElementById('statBelum2');
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = { peserta: document.getElementById('tab-peserta'), undi: document.getElementById('tab-undi'), riwayat: document.getElementById('tab-riwayat') };
+
+    const stageSetup = document.getElementById('stage-setup');
+    const stageSpin = document.getElementById('stage-spin');
+    const keteranganInput = document.getElementById('keteranganInput');
+    const durasiInput = document.getElementById('durasiInput');
+    const jumlahInput = document.getElementById('jumlahInput');
+    const siapkanBtn = document.getElementById('siapkanBtn');
+    const resetRondeBtn = document.getElementById('resetRondeBtn');
+
+    const kegiatanDisplay = document.getElementById('kegiatanDisplay');
+    const spinBtn = document.getElementById('spinBtn');
+    const selesaiBtn = document.getElementById('selesaiBtn');
+    const winnerList = document.getElementById('winnerList');
+    const countBadge = document.getElementById('countBadge');
+    const pointerEl = document.getElementById('pointerAnim');
+
+    const riwayatBody = document.getElementById('riwayatBody');
+    const hapusSemuaRiwayatBtn = document.getElementById('hapusSemuaRiwayatBtn');
+
+    const winnerPopup = document.getElementById('winnerPopup');
+    const popupName = document.getElementById('popupName');
+
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    /* =================== INIT FROM STATE =================== */
+    namaKelasInput.value = state.namaKelas || '';
+    pesertaInput.value = state.participants.map(p => p.nama).join('\n');
+
+    namaKelasInput.addEventListener('input', () => { state.namaKelas = namaKelasInput.value; saveState(); });
+
+    /* =================== TABS =================== */
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.values(tabPanels).forEach(p => p.style.display = 'none');
+        tabPanels[btn.dataset.tab].style.display = 'block';
+        if (btn.dataset.tab === 'riwayat') renderRiwayat();
+        if (btn.dataset.tab === 'undi') refreshStats();
+      });
+    });
+
+    /* =================== PESERTA =================== */
+    function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    function refreshStats() {
+      const total = state.participants.length;
+      const sudah = state.pickedIds.length;
+      const belum = Math.max(0, total - sudah);
+      statTotal.textContent = total;
+      statSudah.textContent = sudah;
+      statBelum.textContent = belum;
+      statBelum2.textContent = belum;
+    }
+
+    simpanPesertaBtn.addEventListener('click', () => {
+      const lines = pesertaInput.value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (lines.length === 0) { toast('Isi minimal satu nama peserta.'); return; }
+
+      const existingByName = {};
+      state.participants.forEach(p => { existingByName[p.nama.toLowerCase()] = p; });
+
+      const newParticipants = lines.map(nama => {
+        const key = nama.toLowerCase();
+        if (existingByName[key]) return existingByName[key];
+        return { id: uid(), nama };
+      });
+
+      const validIds = new Set(newParticipants.map(p => p.id));
+      state.participants = newParticipants;
+      state.pickedIds = state.pickedIds.filter(id => validIds.has(id));
+
+      saveState();
+      refreshStats();
+      toast('Daftar peserta disimpan (' + newParticipants.length + ' orang).');
+    });
+
+    isiContohBtn.addEventListener('click', () => {
+      pesertaInput.value = ['Ahmad Fauzi', 'Siti Nurhaliza', 'Budi Santoso', 'Dewi Lestari', 'Rizky Pratama', 'Putri Ayu', 'Farhan Maulana', 'Indah Permata'].join('\n');
+    });
+
+    /* =================== RESET RONDE =================== */
+    resetRondeBtn.addEventListener('click', () => {
+      if (state.pickedIds.length === 0) { toast('Belum ada yang terpilih di ronde ini.'); return; }
+      if (!confirm('Reset ronde? Semua peserta akan bisa diundi ulang. Riwayat tidak akan terhapus.')) return;
+      state.pickedIds = [];
+      saveState();
+      refreshStats();
+      toast('Ronde direset — semua peserta siap diundi lagi.');
+    });
+
+    /* =================== AUDIO (sintesis, tanpa file) =================== */
+    let audioCtx;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTick(rate) {
+      try {
+        const ac = getAudioCtx();
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'square';
+        o.frequency.value = 700 * Math.max(0.5, Math.min(3, rate || 1));
+        g.gain.value = 0.05;
+        o.connect(g).connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.025);
+      } catch (e) { }
+    }
+    function playWin() {
+      try {
+        const ac = getAudioCtx();
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(160, ac.currentTime);
+        o.frequency.exponentialRampToValueAtTime(55, ac.currentTime + 0.45);
+        g.gain.setValueAtTime(0.22, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.45);
+        o.connect(g).connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.45);
+      } catch (e) { }
+    }
+
+    /* =================== WHEEL LOGIC =================== */
+    let availableNames = [];
+    let isSpinning = false;
+    let currentAngle = 0;
+    let prevAngle = 0;
+    let lastTickIndex = -1;
+    let winners = [];
+    let targetJumlah = 0;
+    let currentRound = 0;
+    let keterangan = '';
+    let countdownInterval = null;
+
+    const colors = ['#F2B705', '#FF6B5E', '#2FCFC0', '#8C7CF0', '#FF9F45', '#3EC77A', '#FF5FA2', '#5B8DEF'];
+
+    function getActiveIndex() {
+      const total = availableNames.length;
+      if (total === 0) return -1;
+      const arc = (Math.PI * 2) / total;
+      let normalized = currentAngle % (Math.PI * 2);
+      if (normalized < 0) normalized += Math.PI * 2;
+      let index = Math.floor((Math.PI * 2 - normalized) / arc);
+      return index % total;
+    }
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const total = availableNames.length;
+      if (total === 0) return;
+
+      const arc = (Math.PI * 2) / total;
+      const center = canvas.width / 2;
+      const activeIndex = getActiveIndex();
+
+      const speedFactor = Math.abs(currentAngle - prevAngle);
+      prevAngle = currentAngle;
+
+      for (let i = 0; i < total; i++) {
+        const angle = currentAngle + i * arc;
+        const isActive = (i === activeIndex);
+        ctx.save();
+
+        if (isActive) {
+          ctx.shadowColor = '#2FCFC0';
+          ctx.shadowBlur = 25;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 5;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, center, angle, angle + arc);
+        ctx.closePath();
+        ctx.fill();
+        if (isActive) ctx.stroke();
+
+        ctx.translate(center, center);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fff';
+        const fontSize = total > 25 ? 12 : (total > 12 ? 15 : 18);
+        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+        ctx.fillText(availableNames[i].nama, center - 14, 5);
+        ctx.restore();
+
+        if (isSpinning && activeIndex !== lastTickIndex) {
+          lastTickIndex = activeIndex;
+          playTick(speedFactor * 10);
+        }
+      }
+
+      const normalized2 = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const pointerIndex = Math.floor((Math.PI * 2 - normalized2) / arc) % total;
+      pointerEl.classList.toggle('glow', pointerIndex === activeIndex);
+    }
+
+    siapkanBtn.addEventListener('click', () => {
+      keterangan = keteranganInput.value.trim();
+      if (!keterangan) { toast('Isi keterangan kegiatan terlebih dulu.'); return; }
+
+      availableNames = state.participants.filter(p => !state.pickedIds.includes(p.id));
+      if (availableNames.length === 0) { toast('Semua peserta sudah terpilih. Reset ronde dulu.'); return; }
+
+      targetJumlah = parseInt(jumlahInput.value) || 1;
+      if (targetJumlah > availableNames.length) {
+        toast('Jumlah terpilih melebihi peserta yang tersisa (' + availableNames.length + ').');
+        return;
+      }
+
+      winners = [];
+      currentRound = 0;
+      currentAngle = 0;
+      winnerList.innerHTML = '';
+      kegiatanDisplay.textContent = keterangan;
+      countBadge.textContent = durasiInput.value || 5;
+
+      stageSetup.style.display = 'none';
+      stageSpin.style.display = 'block';
+      selesaiBtn.style.display = 'none';
+      spinBtn.style.display = 'inline-flex';
+
+      requestAnimationFrame(drawWheel);
+    });
+
+    function startCountdown(detik) {
+      clearInterval(countdownInterval);
+      let sisa = detik;
+      countBadge.textContent = sisa;
+      countdownInterval = setInterval(() => {
+        sisa--;
+        if (sisa >= 0) countBadge.textContent = sisa;
+        if (sisa <= 0) clearInterval(countdownInterval);
+      }, 1000);
+    }
+
+    spinBtn.addEventListener('click', () => {
+      getAudioCtx();
+      if (isSpinning || availableNames.length === 0) return;
+
+      isSpinning = true;
+      pointerEl.classList.add('shake');
+
+      const duration = (parseFloat(durasiInput.value) || 5) * 1000;
+      const initialAngle = currentAngle;
+      const spinAmount = Math.random() * 10 + 20;
+      let start = null;
+      let finalIndex = null;
+
+      startCountdown(parseFloat(durasiInput.value) || 5);
+
+      function animate(time) {
+        if (!start) start = time;
+        const progress = time - start;
+        const easeOut = t => 1 - Math.pow(1 - t, 4);
+        const percent = Math.min(progress / duration, 1);
+
+        currentAngle = initialAngle + spinAmount * easeOut(percent);
+        drawWheel();
+
+        if (percent >= 1) {
+          if (finalIndex === null) finalIndex = getActiveIndex();
+          isSpinning = false;
+          pointerEl.classList.remove('shake');
+          pointerEl.classList.remove('glow');
+          handleWinner(finalIndex);
+          return;
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    });
+
+    function handleWinner(index) {
+      const selected = availableNames[index];
+      if (!selected) return;
+
+      winners.push(selected);
+
+      const item = document.createElement('div');
+      item.className = 'winner-item';
+      item.innerHTML = `<span class="n">${winners.length}.</span>${selected.nama}`;
+      winnerList.appendChild(item);
+
+      showWinnerPopup(selected.nama);
+      playWin();
+
+      state.pickedIds.push(selected.id);
+      state.history.unshift({
+        id: uid(),
+        nama: selected.nama,
+        kegiatan: keterangan,
+        namaKelas: state.namaKelas || '',
+        waktu: new Date().toISOString()
+      });
+      saveState();
+      refreshStats();
+
+      const idx = availableNames.findIndex(x => x.id === selected.id);
+      if (idx !== -1) availableNames.splice(idx, 1);
+
+      setTimeout(() => {
+        hideWinnerPopup();
+        currentRound++;
+        if (currentRound < targetJumlah && availableNames.length > 0) {
+          setTimeout(() => spinBtn.click(), 700);
+        } else {
+          finishRound();
+        }
+      }, 3200);
+    }
+
+    function finishRound() {
+      spinBtn.style.display = 'none';
+      selesaiBtn.style.display = 'inline-flex';
+    }
+
+    selesaiBtn.addEventListener('click', () => {
+      stageSpin.style.display = 'none';
+      stageSetup.style.display = 'block';
+      keteranganInput.value = '';
+      refreshStats();
+    });
+
+    /* =================== POPUP + EFFECTS =================== */
+    function showWinnerPopup(nama) {
+      popupName.textContent = '✨ ' + nama;
+      winnerPopup.style.display = 'flex';
+      createConfetti();
+    }
+    function hideWinnerPopup() {
+      winnerPopup.style.display = 'none';
+      document.getElementById('confettiContainer').innerHTML = '';
+    }
+
+    function createConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const gradients = ['g1', 'g2', 'g3', 'g4', 'g5'];
+
+      for (let i = 0; i < 90; i++) {
+        setTimeout(() => {
+          const c = document.createElement('div');
+          c.className = 'confetti ' + gradients[Math.floor(Math.random() * gradients.length)] + (Math.random() > 0.6 ? ' circle' : '');
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 140 + Math.random() * 220;
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance;
+          const drift = (Math.random() - 0.5) * 180;
+          c.style.setProperty('--x', x + 'px');
+          c.style.setProperty('--y', y + 'px');
+          c.style.setProperty('--drift', drift + 'px');
+          c.style.setProperty('--dur', (1 + Math.random() * 1.1) + 's');
+          c.style.width = (5 + Math.random() * 7) + 'px';
+          c.style.height = (7 + Math.random() * 10) + 'px';
+          container.appendChild(c);
+          setTimeout(() => c.remove(), 2400);
+        }, Math.random() * 350);
+      }
+
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const s = document.createElement('div');
+          s.className = 'sparkle';
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 160 + Math.random() * 260;
+          s.style.setProperty('--x', (Math.cos(angle) * distance) + 'px');
+          s.style.setProperty('--y', (Math.sin(angle) * distance) + 'px');
+          container.appendChild(s);
+          setTimeout(() => s.remove(), 1000);
+        }, Math.random() * 300);
+      }
+    }
+
+    /* =================== RIWAYAT =================== */
+    function fmtWaktu(iso) {
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderRiwayat() {
+      riwayatBody.innerHTML = '';
+      if (state.history.length === 0) {
+        riwayatBody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada riwayat undian.</td></tr>';
+        return;
+      }
+      state.history.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${r.nama}</td>
+      <td>${r.kegiatan}</td>
+      <td>${fmtWaktu(r.waktu)}</td>
+      <td><button class="del-btn" data-id="${r.id}">Hapus</button></td>
+    `;
+        riwayatBody.appendChild(tr);
+      });
+    }
+
+    riwayatBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.del-btn');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (!confirm('Hapus baris riwayat ini?')) return;
+      state.history = state.history.filter(r => r.id !== id);
+      saveState();
+      renderRiwayat();
+    });
+
+    hapusSemuaRiwayatBtn.addEventListener('click', () => {
+      if (state.history.length === 0) { toast('Riwayat sudah kosong.'); return; }
+      if (!confirm('Hapus SEMUA riwayat undian? Tindakan ini tidak bisa dibatalkan.')) return;
+      state.history = [];
+      saveState();
+      renderRiwayat();
+      toast('Semua riwayat telah dihapus.');
+    });
+
+    /* =================== INIT =================== */
+    refreshStats();
+    renderRiwayat();
+  </script>
+</body>
+
+</html>
